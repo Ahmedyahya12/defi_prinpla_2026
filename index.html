@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée du Futur 2046</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#7fb3e6;--bleu-fonce:#4a86c5;--rose:#f6c1d1;--jaune:#fff4c2;--gris:#f5f6f8;--texte:#4b5563}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins",Arial,sans-serif;color:var(--texte);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.conteneur{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Navbar */
+nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);z-index:10}
+nav .conteneur{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:600;color:var(--bleu-fonce);font-size:20px}
+.liens{display:flex;gap:26px;font-size:15px}
+.liens a:hover{color:var(--bleu-fonce)}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--texte)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--bleu),var(--rose));color:#fff;text-align:center;padding:110px 20px 120px}
+.hero h1{font-size:44px;margin:0 0 12px}
+.hero p{font-size:18px;max-width:620px;margin:0 auto 30px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:var(--bleu-fonce);padding:12px 28px;border-radius:30px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn:hover{background:var(--jaune)}
+.btn.plein{background:var(--bleu-fonce);color:#fff}
+
+/* Sections */
+section{padding:70px 0}
+section.gris{background:var(--gris)}
+.titre{text-align:center;margin-bottom:40px}
+.titre h2{font-size:30px;margin:0 0 6px;color:#374151}
+.titre p{margin:0;color:#9ca3af}
+
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.carte{background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);overflow:hidden;transition:transform .2s}
+.carte:hover{transform:translateY(-4px)}
+.carte .vignette{height:120px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600;color:#fff}
+.carte .corps{padding:16px 18px 20px}
+.carte h3{margin:0 0 4px;font-size:17px;color:#374151}
+.annee{font-size:13px;color:var(--bleu-fonce);font-weight:600}
+.carte p{font-size:14px;margin:8px 0 0}
+
+.filtres{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filtres button{border:1px solid #d1d5db;background:#fff;padding:7px 18px;border-radius:20px;cursor:pointer;font-family:inherit;color:var(--texte)}
+.filtres button.actif{background:var(--bleu);border-color:var(--bleu);color:#fff}
+
+.apropos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+.chiffres div{background:#fff;border-radius:12px;padding:20px 10px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.chiffres b{display:block;font-size:30px;color:var(--bleu-fonce)}
+
+form{max-width:560px;margin:0 auto;display:grid;gap:14px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;font-family:inherit;font-size:15px}
+.messages{max-width:560px;margin:30px auto 0;display:grid;gap:12px}
+.message{background:#fff;border-left:4px solid var(--rose);padding:12px 16px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.message b{color:#374151}
+
+/* Footer */
+footer{background:#374151;color:#d1d5db;padding:40px 0 20px;font-size:14px}
+footer .colonnes{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 10px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:6px 0}
+.copy{text-align:center;border-top:1px solid #4b5563;margin-top:30px;padding-top:16px;color:#9ca3af}
+
+@media(max-width:760px){
+  .liens{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;gap:14px;box-shadow:0 6px 10px rgba(0,0,0,.06)}
+  .liens.ouvert{display:flex}
+  .burger{display:block}
+  .hero h1{font-size:32px}
+  .apropos,footer .colonnes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="conteneur">
+    <a class="logo" href="#accueil">Musée 2046</a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    <div class="liens" id="liens">
+      <a href="#accueil">Accueil</a>
+      <a href="#collections">Collections</a>
+      <a href="#apropos">À propos</a>
+      <a href="#livre">Livre d'or</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <h1>Bienvenue au Musée du Futur</h1>
+  <p>Découvrez les plus grandes inventions et découvertes de l'humanité, de 2006 à 2046.</p>
+  <a class="btn" href="#collections">Commencer la visite</a>
+</header>
+
+<section id="collections">
+  <div class="conteneur">
+    <div class="titre">
+      <h2>Nos collections</h2>
+      <p>Une sélection d'innovations qui ont changé le monde</p>
+    </div>
+    <div class="filtres" id="filtres">
+      <button class="actif" data-f="tous">Toutes</button>
+      <button data-f="Technologie">Technologie</button>
+      <button data-f="Santé">Santé</button>
+      <button data-f="Espace">Espace</button>
+      <button data-f="Environnement">Environnement</button>
+    </div>
+    <div class="grille" id="grille"></div>
+  </div>
+</section>
+
+<section class="gris" id="apropos">
+  <div class="conteneur apropos">
+    <div>
+      <h2 style="color:#374151;font-size:30px;margin-top:0">À propos du musée</h2>
+      <p>Le Musée du Futur est un musée en ligne qui présente les inventions et les découvertes les plus importantes de ces quarante dernières années et des années à venir.</p>
+      <p>Notre objectif est de faire découvrir la science et la technologie au plus grand nombre et d'inspirer les générations futures.</p>
+      <a class="btn plein" href="#livre">Laisser un message</a>
+    </div>
+    <div class="chiffres">
+      <div><b>10</b>œuvres</div>
+      <div><b>4</b>thèmes</div>
+      <div><b>40</b>ans</div>
+    </div>
+  </div>
+</section>
+
+<section id="livre">
+  <div class="conteneur">
+    <div class="titre">
+      <h2>Livre d'or</h2>
+      <p>Partagez votre avis sur le musée</p>
+    </div>
+    <form id="formulaire">
+      <input id="nom" placeholder="Votre nom" required maxlength="30">
+      <textarea id="texte" rows="4" placeholder="Votre message" required maxlength="200"></textarea>
+      <button class="btn plein" type="submit">Envoyer</button>
+    </form>
+    <div class="messages" id="messages"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="conteneur">
+    <div class="colonnes">
+      <div>
+        <h4>Musée du Futur 2046</h4>
+        <p>Un musée en ligne pour découvrir les inventions d'hier, d'aujourd'hui et de demain.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#livre">Livre d'or</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>contact@musee2046.fr</li>
+          <li>Ouvert 24h/24</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 Musée du Futur. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+{
+  const oeuvres = [
+    {nom:"Le smartphone", annee:2007, theme:"Technologie", texte:"Le téléphone à écran tactile qui a changé notre façon de communiquer."},
+    {nom:"Les ciseaux CRISPR", annee:2012, theme:"Santé", texte:"Une technique pour modifier l'ADN avec précision."},
+    {nom:"Les ondes gravitationnelles", annee:2015, theme:"Espace", texte:"La première détection des vibrations de l'espace-temps."},
+    {nom:"Les vaccins à ARN", annee:2020, theme:"Santé", texte:"Une nouvelle génération de vaccins développée très rapidement."},
+    {nom:"Le télescope James Webb", annee:2021, theme:"Espace", texte:"Le plus puissant télescope spatial jamais lancé."},
+    {nom:"Les énergies renouvelables", annee:2010, theme:"Environnement", texte:"Le solaire et l'éolien deviennent accessibles à tous."},
+    {nom:"L'intelligence artificielle", annee:2030, theme:"Technologie", texte:"Des assistants intelligents dans la vie de tous les jours."},
+    {nom:"Les voitures autonomes", annee:2035, theme:"Technologie", texte:"Des voitures qui roulent sans conducteur."},
+    {nom:"La base lunaire", annee:2040, theme:"Espace", texte:"Les premiers habitants permanents sur la Lune."},
+    {nom:"L'océan sans plastique", annee:2045, theme:"Environnement", texte:"Les océans enfin nettoyés des déchets plastiques."}
+  ];
+  const couleurs = {"Technologie":"#7fb3e6","Santé":"#f4a6b8","Espace":"#a99be0","Environnement":"#8fd3a8"};
+  const grille = document.getElementById("grille");
+
+  function afficher(filtre){
+    grille.innerHTML = "";
+    oeuvres.filter(o => filtre === "tous" || o.theme === filtre).forEach(o => {
+      const carte = document.createElement("article");
+      carte.className = "carte";
+      carte.innerHTML = '<div class="vignette"></div><div class="corps"><span class="annee"></span><h3></h3><p></p></div>';
+      const v = carte.querySelector(".vignette");
+      v.style.background = couleurs[o.theme];
+      v.textContent = o.annee;
+      carte.querySelector(".annee").textContent = o.theme;
+      carte.querySelector("h3").textContent = o.nom;
+      carte.querySelector("p").textContent = o.texte;
+      grille.appendChild(carte);
+    });
+  }
+  afficher("tous");
+
+  document.getElementById("filtres").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    document.querySelectorAll("#filtres button").forEach(x => x.classList.remove("actif"));
+    b.classList.add("actif");
+    afficher(b.dataset.f);
+  });
+
+  const liens = document.getElementById("liens");
+  document.getElementById("burger").addEventListener("click", () => liens.classList.toggle("ouvert"));
+  liens.addEventListener("click", e => { if (e.target.tagName === "A") liens.classList.remove("ouvert"); });
+
+  const zone = document.getElementById("messages");
+  function ajouter(nom, texte){
+    const d = document.createElement("div");
+    d.className = "message";
+    const b = document.createElement("b");
+    b.textContent = nom;
+    d.append(b, document.createElement("br"), document.createTextNode(texte));
+    zone.prepend(d);
+  }
+  ajouter("Sarah", "Très beau musée, j'ai appris beaucoup de choses !");
+  ajouter("Karim", "Super idée, bravo à l'équipe.");
+
+  document.getElementById("formulaire").addEventListener("submit", e => {
+    e.preventDefault();
+    const nom = document.getElementById("nom").value.trim();
+    const texte = document.getElementById("texte").value.trim();
+    if (!nom || !texte) return;
+    ajouter(nom, texte);
+    e.target.reset();
+  });
+}
+</script>
+</body>
+</html>
